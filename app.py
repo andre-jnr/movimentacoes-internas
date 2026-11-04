@@ -20,7 +20,7 @@ from flask import Flask, Response, abort, request, send_from_directory
 
 from painel import relatorio
 from painel.banco import ErroBanco
-from painel.config import CACHE_MINUTOS, DEPOSITOS, LOJAS, LOJAS_DESCONHECIDAS, PORTA, QUADROS, RAIZ
+from painel.config import CACHE_MINUTOS, DEPOSITOS_COLUNAS, LOJAS, LOJAS_DESCONHECIDAS, PORTA, QUADROS, RAIZ
 
 PORTA_OCUPADA = 3
 WEB = RAIZ / "web"
@@ -91,7 +91,7 @@ def assets(arquivo):
 def api_config():
     return _json({
         "lojas": [{"slug": u["slug"], "nome": u["nome"]} for u in LOJAS],
-        "depositos": [d["nome"] for d in DEPOSITOS],
+        "depositos": DEPOSITOS_COLUNAS,
         "quadros": QUADROS,
     })
 

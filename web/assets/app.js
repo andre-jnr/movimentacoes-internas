@@ -29,7 +29,7 @@
   // cor fixa por depósito (ordem de config/regras.json), nunca pela posição no ranking
   const corDeposito = (d) => {
     const i = estado.cfg.depositos.indexOf(d);
-    return i >= 0 && i < 6 ? `var(--d${i + 1})` : "var(--muted)";
+    return i >= 0 && i < 7 ? `var(--d${i + 1})` : "var(--muted)";
   };
   const ordemDeposito = (a, b) => {
     const ia = estado.cfg.depositos.indexOf(a), ib = estado.cfg.depositos.indexOf(b);

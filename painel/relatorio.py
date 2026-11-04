@@ -4,6 +4,7 @@ Regras:
 - Saída = Movimentacao_Item cujo motivo (Mov_Desc) tem E_S = 'S'; movimentação cancelada fica fora.
 - Data = Movimentacao.Data; valor = Qtde × Preco_Custo do item (custo gravado na movimentação).
 - Depósito = grupo do produto, pela lista "depositos" de regras.json (o resto é "Loja").
+  Uma loja pode ter a própria lista (ex.: Ponta Negra, onde o açougue é TRASEIRO/DIANTEIRO (CD)).
 - Motivo e setor = regra "motivos" de regras.json, pela descrição do motivo no sistema.
   A regra também diz em qual quadro a saída aparece (Avarias, Marmitas...); sem quadro, vai para a tabela principal.
   Os códigos de Mov_Desc e Grupo_Produto mudam entre lojas, por isso tudo é casado pela descrição.
@@ -12,7 +13,7 @@ import unicodedata
 from datetime import date
 
 from .banco import consultar, num
-from .config import DEPOSITO_PADRAO, DEPOSITOS, MOTIVOS
+from .config import DEPOSITO_PADRAO, MOTIVOS, depositos_da_loja
 
 SQL_ITENS = """
 SELECT m.Codigo AS Mov, MIN(m.Data) AS Data, mi.Motivo, MAX(md.Descricao) AS MotivoSis,
@@ -35,12 +36,16 @@ def normalizar(texto):
     return " ".join("".join(c for c in t if not unicodedata.combining(c)).upper().split())
 
 
-_GRUPO_DEPOSITO = {normalizar(g): d["nome"] for d in DEPOSITOS for g in d["grupos"]}
 _REGRAS = [(normalizar(r["contem"]), r) for r in MOTIVOS]
 
 
-def deposito(grupo):
-    return _GRUPO_DEPOSITO.get(normalizar(grupo), DEPOSITO_PADRAO)
+def mapa_depositos(u):
+    """Grupo do produto (normalizado) -> depósito, pela lista de depósitos da loja u."""
+    return {normalizar(g): d["nome"] for d in depositos_da_loja(u) for g in d["grupos"]}
+
+
+def deposito(grupo, mapa):
+    return mapa.get(normalizar(grupo), DEPOSITO_PADRAO)
 
 
 def regra_motivo(descricao):
@@ -63,6 +68,7 @@ def _periodo(ano, mes):
 def saidas(u, ano, mes):
     """Itens de saída da loja u no mês, já com depósito, motivo e setor, no formato do navegador."""
     linhas = consultar(u, SQL_ITENS, _periodo(ano, mes), u.get("timeout", 30))
+    mapa = mapa_depositos(u)
     itens = []
     for i in linhas:
         motivo, setor, quadro, linha, tipo = regra_motivo(i["MotivoSis"])
@@ -79,7 +85,7 @@ def saidas(u, ano, mes):
             "nome": (i["Nome"] or "Produto sem cadastro").strip(),
             "unidade": (i["Unidade"] or "").strip().upper(),
             "grupo": (i["Grupo"] or "SEM GRUPO").strip().upper(),
-            "deposito": deposito(i["Grupo"]),
+            "deposito": deposito(i["Grupo"], mapa),
             "qtde": round(num(i["Qtde"]), 3),
             "valor": round(num(i["Valor"]), 2),
         })

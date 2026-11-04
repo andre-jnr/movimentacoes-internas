@@ -55,6 +55,9 @@ O botão **Atualizar** ignora o cache (15 minutos) e consulta o banco de novo.
 Tudo isso fica em `config/regras.json`, sem precisar mexer no código:
 
 - `depositos`: quais grupos de produto formam cada depósito (a ordem é a das colunas e das cores).
+  Uma loja pode ter a própria lista, em `"depositos"` dentro da entrada dela em `lojas`. Hoje a **Ponta Negra** usa:
+  Açougue = TRASEIRO (CD) e DIANTEIRO (CD); Hortifruti = FLV; e **Padaria** no lugar da Lanchonete (que ela não tem).
+  É provisório, até a árvore de grupos de lá ficar pronta.
 - `motivos`: lista de regras "se a descrição contém X → motivo, setor". Vale a primeira que bater.
   Motivo sem regra aparece com a descrição do sistema e setor "Outros".
   Com `"quadro"`, a saída vai para aquela tabela separada; com `"linha"`, a linha da tabela usa esse rótulo em vez do setor.

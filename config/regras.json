@@ -2,14 +2,23 @@
   "_leia": "Lojas, depósitos (grupos de produto) e regras de motivo/setor. Não coloque senhas aqui: elas ficam no .env. Quais lojas são consultadas é decidido por LOJAS no .env.",
   "lojas": [
     { "slug": "parque_dez", "nome": "Parque Dez", "servidor": "serverprq10", "banco": "sismoura" },
-    { "slug": "ponta_negra", "nome": "Ponta Negra", "servidor": "server_pn", "banco": "sismoura" },
+    { "slug": "ponta_negra", "nome": "Ponta Negra", "servidor": "server_pn", "banco": "sismoura",
+      "_depositos": "Provisório, até a árvore de grupos da Ponta Negra ficar pronta. Não tem lanchonete: a coluna é a padaria.",
+      "depositos": [
+        { "nome": "Loja", "grupos": [] },
+        { "nome": "Açougue", "grupos": ["TRASEIRO (CD)", "DIANTEIRO (CD)"] },
+        { "nome": "Hortifruti", "grupos": ["FLV", "F.L.V"] },
+        { "nome": "Padaria", "grupos": ["PADARIA"] },
+        { "nome": "Confeitaria", "grupos": ["CONFEITARIA"] },
+        { "nome": "Cozinha", "grupos": ["COZINHA"] }
+      ] },
     { "slug": "morada_do_sol", "nome": "Morada do Sol", "servidor": "serverad", "banco": "sismoura_srv", "timeout": 60 },
     { "slug": "monte_das_oliveiras", "nome": "Monte das Oliveiras", "servidor": "200.150.200.180", "banco": "SISMOURA_SRV_MONTE" },
     { "slug": "flores", "nome": "Flores", "servidor": "server", "banco": "sismoura", "credencial": "FLORES" },
     { "slug": "cd", "nome": "CD", "servidor": "serverprq10", "banco": "sismoura_cd" }
   ],
 
-  "_depositos": "Depósito = grupo do produto (Grupo_Produto.Descricao, sem acento e sem diferenciar maiúsculas). Grupo fora da lista vai para o 'padrao'. A ordem aqui é a ordem das colunas no relatório.",
+  "_depositos": "Depósito = grupo do produto (Grupo_Produto.Descricao, sem acento e sem diferenciar maiúsculas). Grupo fora da lista vai para o 'padrao'. A ordem aqui é a ordem das colunas no relatório. Uma loja com \"depositos\" próprio (em \"lojas\") usa a lista dela no lugar desta.",
   "depositos": [
     { "nome": "Loja", "grupos": [] },
     { "nome": "Açougue", "grupos": ["ACOUGUE"] },

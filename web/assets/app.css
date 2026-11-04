@@ -19,7 +19,7 @@
   --serie-suave: rgba(109, 40, 217, .1);
   /* depósitos, ordem fixa (Loja, Açougue, Hortifruti, Lanchonete, Confeitaria, Cozinha).
      Paleta categórica validada para daltonismo nos dois temas (validate_palette.js) */
-  --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300;
+  --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300; --d7: #6250d6;
   --warning: #9a6200;
   --warning-soft: rgba(217, 149, 26, .14);
   --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -12px rgba(15, 23, 42, .12);
@@ -44,7 +44,7 @@
     --serie: #9a7ce6;
     --serie-forte: #b9a3f2;
     --serie-suave: rgba(154, 124, 230, .16);
-    --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #008300;
+    --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #008300; --d7: #9085e9;
     --warning: #e3b05a;
     --warning-soft: rgba(227, 176, 90, .12);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);
@@ -66,7 +66,7 @@
   --serie: #9a7ce6;
   --serie-forte: #b9a3f2;
   --serie-suave: rgba(154, 124, 230, .16);
-  --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #008300;
+  --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #008300; --d7: #9085e9;
   --warning: #e3b05a;
   --warning-soft: rgba(227, 176, 90, .12);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);

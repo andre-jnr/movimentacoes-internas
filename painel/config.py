@@ -38,6 +38,16 @@ LOJAS = [TODAS[s] for s in _pedidas if s in TODAS]
 LOJAS_DESCONHECIDAS = [s for s in _pedidas if s not in TODAS]
 
 
+def depositos_da_loja(u):
+    """Lista de depósitos da loja: a própria ("depositos" na entrada da loja) ou a geral."""
+    return u.get("depositos") or DEPOSITOS
+
+
+# colunas do relatório: depósitos das lojas consultadas, na ordem em que aparecem (sem repetir)
+DEPOSITOS_COLUNAS = list(dict.fromkeys(d["nome"] for u in LOJAS for d in depositos_da_loja(u))) \
+    or [d["nome"] for d in DEPOSITOS]
+
+
 def credenciais(fonte):
     """Usuário e senha do .env. "credencial": "FLORES" usa FLORES_DB_USUARIO / FLORES_DB_SENHA."""
     prefixo = f"{fonte['credencial']}_" if fonte.get("credencial") else ""
