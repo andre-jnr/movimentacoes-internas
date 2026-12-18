@@ -18,7 +18,7 @@
   const ordenarTexto = (a, b) => a.localeCompare(b, "pt-BR");
 
   const estado = {
-    cfg: { lojas: [], depositos: [], quadros: [] },
+    cfg: { lojas: [], depositos: [], quadros: [], quadrosSoTotal: [] },
     dados: null,
     req: null,
     abertos: new Set(),      // movimentações abertas na relação
@@ -34,6 +34,31 @@
   const ordemDeposito = (a, b) => {
     const ia = estado.cfg.depositos.indexOf(a), ib = estado.cfg.depositos.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || ordenarTexto(a, b);
+  };
+  // ícone por setor (pelo nome, sem acento): a primeira palavra-chave encontrada vale
+  const svg = (corpo) => `<svg class="ico-setor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${corpo}</svg>`;
+  const ICONES = [
+    ["MARMITA", '<path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10l2-4h14l2 4M12 10v10"/>'],
+    ["LANCHONETE", '<path d="M4 11a8 6 0 0 1 16 0zM3 15h18M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/>'],
+    ["LANCHE", '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v2.5M12 2.5v2.5"/>'],
+    ["COZINHA", '<path d="M3 11h18M5 11v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6M2 11h1M21 11h1M9 7.5c0-1 1-1.2 1-2.2S9 4 9 3M14 7.5c0-1 1-1.2 1-2.2S14 4 14 3"/>'],
+    ["PADARIA", '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4 2 2 0 0 1-1 1.7V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6.3A2 2 0 0 1 4 10zM9 12l1.5-2.5M13 12l1.5-2.5"/>'],
+    ["CONFEITARIA", '<path d="M4 20v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M2 20h20M4 15.5c2 0 2 1.5 4 1.5s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 11V8M12 5v.01"/>'],
+    ["HORTIFRUTI", '<path d="M12 8c-2-1.5-6.5-1-7.3 3S6 20 9 20c1.2 0 2-.6 3-.6s1.8.6 3 .6c3 0 5.1-5 4.3-9S14 6.5 12 8zM12 8c0-2.5 1-4 3-5"/>'],
+    ["ACOUGUE", '<path d="M3 5h11v7H5a2 2 0 0 1-2-2zM14 8.5h7M7 8.5h.01"/>'],
+    ["TEMPERADO", '<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"/>'],
+    ["FATIADO", '<path d="M20 3 8 15l2 2c3-3 8-8 10-14zM8 15l-4 4a1.4 1.4 0 0 0 2 2l4-4"/>'],
+    ["AJUSTE", '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/>'],
+    ["PRODUCAO", '<path d="M3 20v-9l5 3v-3l5 3V5h5v15zM2 20h20"/>'],
+    ["OUTRAS LOJAS", '<path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'],
+    ["FORNECEDOR", '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>'],
+    ["LOJA", '<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>'],
+  ];
+  const semAcento = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  const iconeSetor = (nome) => {
+    const n = semAcento(nome);
+    const achado = ICONES.find(([k]) => n.includes(k));
+    return svg(achado ? achado[1] : '<circle cx="12" cy="12" r="8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>');
   };
   const marcaDeposito = (d) => `<span class="dep" style="--cor:${corDeposito(d)}">${esc(d)}</span>`;
   // códigos das movimentações (mais recentes primeiro); passando de 12, o resto vira "+N" com a lista no title
@@ -162,7 +187,8 @@
 
   // Uma tabela setor × depósito: linhas com os códigos das movimentações, valor por depósito e totais.
   // Cada linha abre nos tipos (Retirada, Aproveitamento, Funcionários...) e cada tipo nas movimentações.
-  function montarQuadro(nome, itens, varias, principal) {
+  // soTotal: sem coluna por depósito, só Nº, setor e total (ex.: Avarias)
+  function montarQuadro(nome, itens, varias, principal, soTotal = false) {
     const linhas = new Map(), depTot = new Map(), movs = new Set();
     for (const i of itens) {
       const cod = varias ? `${i.mov} · ${i.lojaNome}` : String(i.mov);
@@ -184,7 +210,7 @@
     return {
       nome, principal, depTot, movs: movs.size,
       total: soma(itens, (i) => i.valor),
-      colunas: [...new Set([...base, ...depTot.keys()])].sort(ordemDeposito),
+      colunas: soTotal ? [] : [...new Set([...base, ...depTot.keys()])].sort(ordemDeposito),
       linhas: porValor(linhas),
     };
   }
@@ -200,7 +226,8 @@
     const quadroDe = (i) => (nomes.includes(i.quadro) ? i.quadro : "");
     const quadros = [
       montarQuadro("Setor × depósito", itens.filter((i) => !quadroDe(i)), varias, true),
-      ...nomes.map((q) => montarQuadro(q, itens.filter((i) => quadroDe(i) === q), varias, false)),
+      ...nomes.map((q) => montarQuadro(q, itens.filter((i) => quadroDe(i) === q), varias, false,
+        (estado.cfg.quadrosSoTotal || []).includes(q))),
     ];
 
     const lancs = new Map();
@@ -252,7 +279,7 @@
       const abertoL = estado.expandidos.has(chaveLinha(q, l));
       let html = `<tr ${abre(chaveLinha(q, l), abertoL)}>
         <td class="cods"><span class="codigos">${codigos(l.movs)}</span></td>
-        <td class="setor">${seta}${esc(l.nome)}</td>
+        <td class="setor">${seta}${iconeSetor(l.nome)}${esc(l.nome)}</td>
         ${valores(l, celula)}
         <td class="num total">${moeda.format(l.total)}</td>
       </tr>`;
@@ -347,7 +374,7 @@
         ${k === 0 ? `<td class="n agrupa" rowspan="${n}"><span class="seta" aria-hidden="true">›</span>${esc(l.mov)}<span class="sub">${dataBR(l.data)}${v.varias ? " · " + esc(l.loja) : ""}</span></td>` : ""}
         <td>${marcaDeposito(d)}</td>
         ${k === 0 ? `<td class="motivo agrupa" rowspan="${n}" title="${esc(l.motivoSis)}">${esc(l.motivo)}<span class="sub">${esc(l.motivoSis)}</span></td>
-                     <td class="agrupa" rowspan="${n}">${esc(l.setor)}</td>` : ""}
+                     <td class="agrupa setor" rowspan="${n}">${iconeSetor(l.setor)}${esc(l.setor)}</td>` : ""}
         <td class="num">${moeda.format(val)}</td>
         ${k === 0 ? `<td class="num total agrupa" rowspan="${n}">${moeda.format(l.total)}</td>` : ""}
       </tr>`).join("");

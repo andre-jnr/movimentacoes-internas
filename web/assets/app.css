@@ -189,6 +189,8 @@ tfoot td { position: sticky; bottom: 0; background: var(--surface-2); font-weigh
 .grade .quadro.largo { grid-column: 1 / -1; }
 .matriz td.cods .codigos { margin: 0; }
 .matriz td.setor { font-weight: 600; white-space: nowrap; }
+.ico-setor { display: inline-block; vertical-align: -3px; margin-right: 8px; color: var(--text-2); flex: none; }
+.relacao td.setor { white-space: nowrap; }
 .matriz th:last-child, .matriz td:last-child { padding-right: 20px; }
 .matriz th.num .dep { justify-content: flex-end; }
 .matriz td.celula { background: color-mix(in srgb, var(--serie) calc(var(--a, 0) * 100%), transparent); }

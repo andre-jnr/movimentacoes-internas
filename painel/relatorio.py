@@ -3,7 +3,7 @@
 Regras:
 - Saída = Movimentacao_Item cujo motivo (Mov_Desc) tem E_S = 'S'; movimentação cancelada fica fora.
 - Data = Movimentacao.Data; valor = Qtde × Preco_Custo do item (custo gravado na movimentação).
-- Depósito = grupo do produto, pela lista "depositos" de regras.json (o resto é "Loja").
+- Depósito = grupo do produto, pela lista "depositos" de regras.json (o resto é "Loja/Depósito").
   Uma loja pode ter a própria lista (ex.: Ponta Negra, onde o açougue é TRASEIRO/DIANTEIRO (CD)).
 - Motivo e setor = regra "motivos" de regras.json, pela descrição do motivo no sistema.
   A regra também diz em qual quadro a saída aparece (Avarias, Marmitas...); sem quadro, vai para a tabela principal.

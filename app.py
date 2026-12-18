@@ -9,6 +9,7 @@ O navegador recebe os itens do mês e faz os filtros (loja, setor, motivo, depó
 """
 import json
 import logging
+import mimetypes
 import socket
 import sys
 import threading
@@ -20,9 +21,10 @@ from flask import Flask, Response, abort, request, send_from_directory
 
 from painel import relatorio
 from painel.banco import ErroBanco
-from painel.config import CACHE_MINUTOS, DEPOSITOS_COLUNAS, LOJAS, LOJAS_DESCONHECIDAS, PORTA, QUADROS, RAIZ
+from painel.config import CACHE_MINUTOS, DEPOSITOS_COLUNAS, LOJAS, LOJAS_DESCONHECIDAS, PORTA, QUADROS, QUADROS_SO_TOTAL, RAIZ
 
 PORTA_OCUPADA = 3
+mimetypes.add_type("image/svg+xml", ".svg")  # o registro do Windows às vezes não conhece .svg (favicon)
 WEB = RAIZ / "web"
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
@@ -93,6 +95,7 @@ def api_config():
         "lojas": [{"slug": u["slug"], "nome": u["nome"]} for u in LOJAS],
         "depositos": DEPOSITOS_COLUNAS,
         "quadros": QUADROS,
+        "quadrosSoTotal": QUADROS_SO_TOTAL,
     })
 
 

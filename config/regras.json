@@ -5,7 +5,7 @@
     { "slug": "ponta_negra", "nome": "Ponta Negra", "servidor": "server_pn", "banco": "sismoura",
       "_depositos": "Provisório, até a árvore de grupos da Ponta Negra ficar pronta. Não tem lanchonete: a coluna é a padaria.",
       "depositos": [
-        { "nome": "Loja", "grupos": [] },
+        { "nome": "Loja/Depósito", "grupos": [] },
         { "nome": "Açougue", "grupos": ["TRASEIRO (CD)", "DIANTEIRO (CD)"] },
         { "nome": "Hortifruti", "grupos": ["FLV", "F.L.V"] },
         { "nome": "Padaria", "grupos": ["PADARIA"] },
@@ -20,17 +20,20 @@
 
   "_depositos": "Depósito = grupo do produto (Grupo_Produto.Descricao, sem acento e sem diferenciar maiúsculas). Grupo fora da lista vai para o 'padrao'. A ordem aqui é a ordem das colunas no relatório. Uma loja com \"depositos\" próprio (em \"lojas\") usa a lista dela no lugar desta.",
   "depositos": [
-    { "nome": "Loja", "grupos": [] },
+    { "nome": "Loja/Depósito", "grupos": [] },
     { "nome": "Açougue", "grupos": ["ACOUGUE"] },
     { "nome": "Hortifruti", "grupos": ["HORTIFRUT", "FRUTAS"] },
+    { "nome": "Padaria", "grupos": ["PADARIA", "PADARIA PROPRIA"] },
     { "nome": "Lanchonete", "grupos": ["LANCHONETE"] },
     { "nome": "Confeitaria", "grupos": ["CONFEITARIA"] },
     { "nome": "Cozinha", "grupos": ["COZINHA"] }
   ],
-  "deposito_padrao": "Loja",
+  "deposito_padrao": "Loja/Depósito",
 
   "_quadros": "Tabelas separadas (setor × depósito), nesta ordem. A regra de motivo com \"quadro\" manda a saída para essa tabela; sem \"quadro\" ela fica na tabela principal. \"linha\" troca o setor pelo rótulo da linha (ex.: tipo de marmita). \"tipo\" é a segmentação ao abrir uma linha (Retirada, Aproveitamento, Funcionários...); sem \"tipo\", vale o motivo.",
   "quadros": ["Avarias", "Lanche dos funcionários", "Marmitas", "Desagregações", "Saídas para transferências", "Outras saídas"],
+  "_quadros_so_total": "Quadros sem uma coluna por depósito: só Nº, setor e total.",
+  "quadros_so_total": ["Avarias"],
 
   "_motivos": "Motivo e setor pelo tipo de saída (Mov_Desc.Descricao, sem acento). A primeira regra cujo 'contem' aparece na descrição vale. Sem regra: motivo = descrição do sistema, setor = 'Outros'. Só entram motivos de saída (Mov_Desc.E_S = 'S').",
   "motivos": [

@@ -29,7 +29,7 @@ Para remover: `servidor\desinstalar.bat` (não apaga dados).
 - **Filtros:** mês e ano (abre sempre no mês atual), setor, motivo e depósito. Com mais de uma loja em `LOJAS`, aparece também o filtro de loja.
 - **Setor × depósito:** os códigos das movimentações (Nº) na frente de cada setor, o valor de cada depósito e os totais
   por linha e por coluna. Mostra o consumo e as demais saídas, menos as que têm tabela própria. Tem botão **CSV**.
-- **Avarias, Lanche dos funcionários, Marmitas, Desagregações (inclui fatiados e mix), Saídas para transferências e Outras saídas (ajuste de estoque, saídas p/ produção):** uma tabela no mesmo formato para cada uma
+- **Avarias, Lanche dos funcionários, Marmitas, Desagregações (inclui fatiados e mix), Saídas para transferências e Outras saídas (ajuste de estoque, saídas p/ produção):** uma tabela no mesmo formato para cada uma (Avarias mostra só Nº, setor e total, sem coluna por depósito)
   (as marmitas separadas em funcionários e obra). Somando todas as tabelas, chega-se ao total do mês, sem contar nada duas vezes.
 - **Abrir as linhas:** clicar num setor mostra a divisão por tipo — **Retirada**, **Aproveitamento**, **Funcionários**
   (almoço, lanche e marmitas dos funcionários), Vencimento, Transferência... — com códigos, valor por depósito e % do setor.
@@ -49,7 +49,7 @@ O botão **Atualizar** ignora o cache (15 minutos) e consulta o banco de novo.
 | Data | `Movimentacao.Data` |
 | Nº | `Movimentacao.Codigo` |
 | Valor | `Qtde × Preco_Custo` do item da movimentação |
-| Depósito | **grupo do produto**, não o depósito do sistema: Hortifruti (HORTIFRUT, FRUTAS), Açougue, Lanchonete, Cozinha, Confeitaria. Todo o resto é **Loja** |
+| Depósito | **grupo do produto**, não o depósito do sistema: Hortifruti (HORTIFRUT, FRUTAS), Açougue, Padaria (PADARIA, PADARIA PRÓPRIA), Lanchonete, Cozinha, Confeitaria. Todo o resto é **Loja/Depósito** |
 | Motivo e setor | pela descrição do motivo no sistema. Ex.: "RETIRADA PARA COZINHA" → Consumo / Cozinha; "AVARIAS FLV" → Avaria / Hortifruti; "MARMITAS" → Venda / Cozinha |
 
 Tudo isso fica em `config/regras.json`, sem precisar mexer no código:
@@ -63,6 +63,7 @@ Tudo isso fica em `config/regras.json`, sem precisar mexer no código:
   Com `"quadro"`, a saída vai para aquela tabela separada; com `"linha"`, a linha da tabela usa esse rótulo em vez do setor.
   `"tipo"` é a segmentação ao abrir uma linha (Retirada, Funcionários...); sem ele, vale o motivo.
 - `quadros`: as tabelas separadas e a ordem em que aparecem. Para criar uma nova, acrescente o nome aqui e use-o no `"quadro"` das regras.
+- `quadros_so_total`: tabelas sem coluna por depósito (só Nº, setor e total). Hoje: Avarias.
 
 As descrições são comparadas sem acento e sem diferenciar maiúsculas, porque os códigos de grupo e de motivo mudam entre lojas.
 

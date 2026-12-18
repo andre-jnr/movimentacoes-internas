@@ -31,6 +31,7 @@ DEPOSITOS = CFG["depositos"]
 DEPOSITO_PADRAO = CFG["deposito_padrao"]
 MOTIVOS = CFG["motivos"]
 QUADROS = CFG.get("quadros", [])
+QUADROS_SO_TOTAL = CFG.get("quadros_so_total", [])
 
 TODAS = {u["slug"]: u for u in CFG["lojas"]}
 _pedidas = [s.strip() for s in os.getenv("LOJAS", "").split(",") if s.strip()]
